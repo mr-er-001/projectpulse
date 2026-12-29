@@ -1,0 +1,503 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 243 75% 59%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 173 80% 40%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 210 40% 98%;
+  --success: 152 69% 31%;
+  --success-foreground: 210 40% 98%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 30 60% 12%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 243 75% 59%;
+  --radius: 0.75rem;
+  color-scheme: light;
+}
+
+.dark {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 98%;
+  --card: 222 40% 11%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 40% 11%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 243 75% 66%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 173 70% 45%;
+  --accent-foreground: 222 47% 11%;
+  --destructive: 0 72% 58%;
+  --destructive-foreground: 210 40% 98%;
+  --success: 152 60% 45%;
+  --success-foreground: 222 47% 11%;
+  --warning: 38 92% 55%;
+  --warning-foreground: 30 60% 12%;
+  --border: 217 33% 20%;
+  --input: 217 33% 22%;
+  --ring: 243 75% 66%;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply rounded-xl border bg-card text-card-foreground shadow-sm;
+  }
+
+  .input-base {
+    @apply h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.25s ease-out both;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+@media print {
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     BASE RESET
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-scheme: light !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+
+  /* Override ALL dark mode CSS variables back to light for print */
+  :root,
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 40%;
+    --border: 214 32% 85%;
+    --input: 214 32% 85%;
+    --primary: 243 75% 50%;
+    --primary-foreground: 210 40% 98%;
+    --destructive: 0 72% 45%;
+    --success: 152 69% 31%;
+    --warning: 38 92% 45%;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     HIDE NON-PRINT ELEMENTS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .no-print {
+    display: none !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     LAYOUT: strip sidebar, full width
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  body,
+  html,
+  #root,
+  .reports-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .reports-container {
+    padding-top: 20px !important;
+  }
+
+  main,
+  main.mx-auto {
+    padding: 0 !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  div[class*="lg:pl-64"],
+  .lg\:pl-64 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .mx-auto {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Ensure grid cards leave internal spacing and fit inside page boundary */
+  .card,
+  .card-surface,
+  .grid-container,
+  div[class*="grid"],
+  div[class*="card"] {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     PRINT HEADER (hidden on screen)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .print\:block {
+    display: block !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     CARDS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .card-surface {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     STAT CARDS GRID — 4 columns
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .grid.sm\:grid-cols-2.xl\:grid-cols-4,
+  .grid.print\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  /* Chart grid: full-width stacked in print so side labels never clip or spill */
+  .grid.gap-5.lg\:grid-cols-2,
+  .grid.print\:grid-cols-1,
+  .grid.print\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     TYPOGRAPHY
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  h1, h2, h3 {
+    color: #0f172a !important;
+  }
+
+  p, span, td, th, li {
+    color: #334155 !important;
+    word-break: break-word;
+  }
+
+  .text-muted-foreground {
+    color: #64748b !important;
+  }
+
+  .font-bold {
+    color: #0f172a !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     PROGRESS BARS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .h-2.w-full.overflow-hidden.rounded-full {
+    background-color: #e2e8f0 !important;
+    border-radius: 9999px !important;
+    height: 6px !important;
+    display: block !important;
+  }
+
+  .h-2.w-full.overflow-hidden.rounded-full > div {
+    background-color: hsl(243 75% 50%) !important;
+    height: 100% !important;
+    border-radius: 9999px !important;
+    display: block !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     TABLES
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .overflow-x-auto {
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+    font-size: 8pt !important;
+    table-layout: fixed !important;
+  }
+
+  thead tr {
+    background-color: #f1f5f9 !important;
+  }
+
+  th {
+    color: #475569 !important;
+    font-weight: 600;
+    padding: 4px 6px !important;
+    border-bottom: 2px solid #cbd5e1 !important;
+    font-size: 7pt !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: normal !important;
+    word-break: normal;
+  }
+
+  td {
+    color: #1e293b !important;
+    padding: 4px 6px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    vertical-align: middle;
+    white-space: normal !important;
+    word-break: break-word;
+    font-size: 7.5pt !important;
+  }
+
+  tr:last-child td {
+    border-bottom: none !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     BADGES
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .inline-flex.items-center.gap-1.rounded-full.border {
+    border-width: 1px !important;
+    padding: 0.5px 6px !important;
+    font-size: 7.5pt !important;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Status badge colour overrides for print */
+  .border-emerald-200.bg-emerald-50.text-emerald-700 {
+    background: #d1fae5 !important;
+    color: #065f46 !important;
+    border-color: #6ee7b7 !important;
+  }
+  .border-amber-200.bg-amber-50.text-amber-700 {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+    border-color: #fcd34d !important;
+  }
+  .border-blue-200.bg-blue-50.text-blue-700 {
+    background: #dbeafe !important;
+    color: #1e40af !important;
+    border-color: #93c5fd !important;
+  }
+  .border-violet-200.bg-violet-50.text-violet-700 {
+    background: #ede9fe !important;
+    color: #5b21b6 !important;
+    border-color: #c4b5fd !important;
+  }
+  .border-red-200.bg-red-50.text-red-700 {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+    border-color: #fca5a5 !important;
+  }
+  .border-slate-200.bg-card {
+    background: #f8fafc !important;
+    color: #475569 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     RECHARTS (print support)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .recharts-responsive-container,
+  .recharts-wrapper {
+    display: block !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  .recharts-surface {
+    display: block !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  .recharts-wrapper svg {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .recharts-text,
+  .recharts-cartesian-axis-tick-value {
+    fill: #475569 !important;
+  }
+
+  .recharts-legend-item-text {
+    color: #334155 !important;
+  }
+
+  /* Charts: fixed height so they don't collapse */
+  .h-72 {
+    height: 200px !important;
+  }
+
+  .h-80 {
+    height: 220px !important;
+  }
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     PAGE BREAKS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  .space-y-5 > * + * {
+    margin-top: 12px !important;
+  }
+
+  .card-surface,
+  .grid > * {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Charts grid: allow break between the two charts */
+  .grid.gap-5.lg\:grid-cols-2 > * {
+    break-inside: avoid;
+  }
+
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PAGE SIZE & MARGINS
+   Kept top-level (not inside @media print) so all browsers honor it.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@page {
+  size: A4 portrait;
+  margin: 20mm 12mm 15mm;
+}
